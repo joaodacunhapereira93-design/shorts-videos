@@ -1,5 +1,6 @@
 # How to make a Short
 1. Pick a theme and an idea that is not in `log.json`. Rotate: ocean, space, human body, money, animals.
+   When it is a theme's turn, take a "to do" topic of that theme from `ideas.md` first, if it is safe and can be checked. Make it look and move unlike the video that prompted it, then set its status to the new slug.
 2. Check every number and claim in at least one reliable source. Leave out what you cannot confirm.
 3. Write `src/<slug>.js` (`DUR`, `draw(t)`) with the helpers in `kit/kit.js`, and `src/<slug>_sound.py` with `kit/sfx.py`. `src/jupiter.js` is a full example.
 4. `python3 kit/render.py still <slug> <times>` and look at `build/<slug>_sheet.jpg`. Fix cut, overlapping or unreadable text.
