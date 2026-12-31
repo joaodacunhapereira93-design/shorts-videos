@@ -5,5 +5,18 @@
   "title": "How Deep Does the Ocean REALLY Go? 🌊",
   "youtube_id": "dRryfmxnjU0",
   "published": "2026-12-31T17:33:00Z"
+ },
+ {
+  "slug": "jupiter",
+  "theme": "space",
+  "title": "What If You Fell Into Jupiter? 🪐",
+  "youtube_id": "_cv5VVQf-Ts",
+  "published": "2026-12-31T17:40:13Z",
+  "sources": [
+   "https://science.nasa.gov/jupiter/jupiter-facts/",
+   "https://solarsystem.nasa.gov/missions/galileo-probe/in-depth",
+   "https://www.jpl.nasa.gov/news/galileo-to-release-jupiter-atmospheric-probe/",
+   "https://www.missionjuno.swri.edu/jupiter/the-interior/"
+  ]
  }
 ]
