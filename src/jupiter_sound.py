@@ -1,0 +1,12 @@
+import sys;sys.path.insert(0,'kit')
+from sfx import Sound
+s=Sound(30.5)
+s.chords([(0,3.1,50),(3.1,6.6,53),(6.6,10.2,55),(10.2,14.2,51),(14.2,17.4,46),(17.4,20.2,43),(20.2,23.4,41),(23.4,30.5,50)])
+s.pulse(3.1,23.2);s.pulse(24.4,30,g=.8)
+s.riser(4.2,6.6,.05);s.wind(3.1,14,.22);s.whoosh(5.4,6.9,.7);s.boom(6.6,.9)
+for a,b in((9.6,10.7),(13.6,14.8)):s.whoosh(a,b,.55)
+for t in(7,10.5,14.6):s.boom(t,.5);s.ping(t,980)
+s.rumble(11.1,12.4,.25);s.rumble(12.4,13.7,.25)
+s.whoosh(17.4,20.3,.85);s.boom(20.15,1);s.rumble(20.2,23.4,.3);s.riser(21.4,23.4,.06);s.boom(23.4,.8)
+for t,f in((24.5,880),(25.1,1050),(25.7,700)):s.boom(t,.35);s.ping(t,f,.12)
+s.save('build/jupiter.wav')
