@@ -1,0 +1,100 @@
+
+$ date -u
+Fri Jan  1 22:14:38 UTC 2027
+
+real	0m0.002s
+user	0m0.002s
+sys	0m0.000s
+[exit code: 0]
+
+$ ls ~/.cache/kokoro-shorts
+ls: cannot access '/root/.cache/kokoro-shorts': No such file or directory
+
+real	0m0.002s
+user	0m0.002s
+sys	0m0.000s
+[exit code: 2]
+
+$ mkdir -p build
+
+real	0m0.002s
+user	0m0.002s
+sys	0m0.000s
+[exit code: 0]
+
+$ python3 src/trillion_stack_sound.py
+
+real	0m1.930s
+user	0m1.749s
+sys	0m0.094s
+[exit code: 0]
+
+$ python3 kit/voice.py trillion_stack
+   0.15- 2.45 s  x1.00  How tall is one trillion dollars in cash?
+   3.25- 5.50 s  x1.00  One hundred bills? Thinner than a finger.
+   6.50- 8.76 s  x1.00  A million dollars is still shorter than you.
+   9.90-12.35 s  x1.00  A hundred million beats the Statue of Liberty.
+  13.30-15.72 s  x1.00  One billion tops the tallest tower on Earth.
+  16.80-18.73 s  x1.00  Now make it a thousand times taller.
+  20.15-22.03 s  x1.00  One trillion ends far out in space.
+  23.50-25.78 s  x1.00  It weighs about as much as the Eiffel Tower.
+  27.30-30.33 s  x1.00  A million a day lasts over twenty-seven centuries.
+  30.50-31.97 s  x1.00  So, what would you buy first?
+  voice is 10.1 dB above the music (want 9 or more)
+VOICE OK: af_heart, -14.1 LUFS
+
+real	0m52.371s
+user	0m40.808s
+sys	0m0.968s
+[exit code: 0]
+
+$ python3 kit/render.py film trillion_stack
+AUDIO: voice + music
+stream,h264,1080,1920,33.000000
+stream,aac,33.000000
+
+
+real	0m47.059s
+user	0m47.438s
+sys	0m5.565s
+[exit code: 0]
+
+$ ls -l --time-style=full-iso trillion_stack.mp4 build; ffprobe -hide_banner trillion_stack.mp4
+-rw-r--r-- 1 root root 10500103 2027-01-01 23:16:17.880467030 +0100 trillion_stack.mp4
+
+build:
+total 48040
+-rw-r--r-- 1 root root  5821244 2027-01-01 23:15:32.027069650 +0100 _m.wav
+-rw-r--r-- 1 root root 11642488 2027-01-01 23:15:32.259069650 +0100 _x.wav
+-rw-r--r-- 1 root root      122 2027-01-01 23:16:16.178640900 +0100 l.txt
+-rw-r--r-- 1 root root      398 2027-01-01 23:15:33.184399340 +0100 trillion_stack.html20267.html
+-rw-r--r-- 1 root root      398 2027-01-01 23:15:33.791040510 +0100 trillion_stack.html20391.html
+-rw-r--r-- 1 root root      398 2027-01-01 23:15:33.795166340 +0100 trillion_stack.html20392.html
+-rw-r--r-- 1 root root  5821244 2027-01-01 23:14:40.520168380 +0100 trillion_stack.wav
+-rw-r--r-- 1 root root  3820897 2027-01-01 23:16:15.004625100 +0100 trillion_stack_0.mp4
+-rw-r--r-- 1 root root  5831202 2027-01-01 23:16:16.090003400 +0100 trillion_stack_1.mp4
+-rw-r--r-- 1 root root   233904 2027-01-01 23:16:19.943172220 +0100 trillion_stack_film.jpg
+-rw-r--r-- 1 root root  6336078 2027-01-01 23:15:32.759069650 +0100 trillion_stack_voiced.wav
+-rw-r--r-- 1 root root  9651535 2027-01-01 23:16:16.248191450 +0100 v.mp4
+Input #0, mov,mp4,m4a,3gp,3g2,mj2, from 'trillion_stack.mp4':
+  Metadata:
+    major_brand     : isom
+    minor_version   : 512
+    compatible_brands: isomiso2avc1mp41
+    encoder         : Lavf60.16.101
+  Duration: 00:00:33.00, start: 0.000000, bitrate: 2545 kb/s
+  Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(tv, bt470bg/unknown/unknown, progressive), 1080x1920 [SAR 1:1 DAR 9:16], 2336 kb/s, 30 fps, 30 tbr, 15360 tbn (default)
+    Metadata:
+      handler_name    : VideoHandler
+      vendor_id       : [0][0][0][0]
+      encoder         : Lavc60.31.102 libx264
+  Stream #0:1[0x2](und): Audio: aac (LC) (mp4a / 0x6134706D), 48000 Hz, stereo, fltp, 199 kb/s (default)
+    Metadata:
+      handler_name    : SoundHandler
+      vendor_id       : [0][0][0][0]
+
+real	0m0.045s
+user	0m0.034s
+sys	0m0.011s
+[exit code: 0]
+ALLDONE
