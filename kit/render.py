@@ -1,5 +1,5 @@
 """python3 kit/render.py still <slug> 1 4.5 9     -> build/<slug>_sheet.jpg (look at it before filming)
-python3 kit/render.py film <slug>            -> <slug>.mp4 (needs build/<slug>.wav, made by src/<slug>_sound.py)"""
+python3 kit/render.py film <slug>            -> <slug>.mp4 (needs build/<slug>.wav, made by src/<slug>_sound.py; uses build/<slug>_voiced.wav from kit/voice.py when there is one)"""
 import sys,subprocess,os,json
 from concurrent.futures import ProcessPoolExecutor
 from playwright.sync_api import sync_playwright
@@ -32,6 +32,8 @@ if __name__=='__main__':
         with ProcessPoolExecutor(2) as ex: parts=list(ex.map(seg,[(slug,0,0,m),(slug,1,m,N)]))
         open(f'{B}/l.txt','w').write(''.join(f"file '{x}'\n" for x in parts))
         subprocess.run(['ffmpeg','-y','-loglevel','error','-f','concat','-safe','0','-i',f'{B}/l.txt','-c','copy',f'{B}/v.mp4'],check=True)
-        subprocess.run(['ffmpeg','-y','-loglevel','error','-i',f'{B}/v.mp4','-i',f'{B}/{slug}.wav','-map','0:v','-map','1:a','-c:v','copy','-af','loudnorm=I=-14:TP=-1.5','-ar','48000','-c:a','aac','-b:a','192k','-t',str(D),'-movflags','+faststart',f'{R}/{slug}.mp4'],check=True)
+        mus,voi=f'{B}/{slug}.wav',f'{B}/{slug}_voiced.wav';v=os.path.exists(voi) and os.path.getmtime(voi)>=os.path.getmtime(mus)
+        print('AUDIO:','voice + music' if v else 'MUSIC ONLY, no voice') # the voiced file is already mastered by kit/voice.py
+        subprocess.run(['ffmpeg','-y','-loglevel','error','-i',f'{B}/v.mp4','-i',voi if v else mus,'-map','0:v','-map','1:a','-c:v','copy',*([] if v else ['-af','loudnorm=I=-14:TP=-1.5']),'-ar','48000','-c:a','aac','-b:a','192k','-t',str(D),'-movflags','+faststart',f'{R}/{slug}.mp4'],check=True)
         subprocess.run(['ffmpeg','-y','-loglevel','error','-i',f'{R}/{slug}.mp4','-vf','fps=1,scale=216:-1,tile=11x4','-frames:v','1',f'{B}/{slug}_film.jpg'],check=True)
         print(subprocess.run(['ffprobe','-v','error','-show_entries','stream=codec_name,width,height,duration','-of','csv',f'{R}/{slug}.mp4'],capture_output=True,text=True).stdout)
