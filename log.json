@@ -19,5 +19,21 @@
    "https://www.jpl.nasa.gov/news/galileo-to-release-jupiter-atmospheric-probe/",
    "https://www.missionjuno.swri.edu/jupiter/the-interior/"
   ]
+ },
+ {
+  "slug": "body_minute",
+  "theme": "human body",
+  "title": "What Does Your Body Do in 60 Seconds? ⏱️",
+  "youtube_id": "nbTmyLN_ZLc",
+  "published": "2027-01-01T08:00:16Z",
+  "sources": [
+   "https://www.scientificamerican.com/article/our-bodies-replace-billions-of-cells-every-day/",
+   "https://niddk.nih.gov/health-information/kidney-disease/kidneys-how-they-work",
+   "https://iu.pressbooks.pub/humanphys/chapter/cardiac-output/",
+   "https://medlineplus.gov/ency/anatomyvideos/000023.htm",
+   "https://health.clevelandclinic.org/facts-about-the-heart",
+   "https://my.clevelandclinic.org/health/body/blinking",
+   "https://ecampusontario.pressbooks.pub/mcvresource/chapter/1-4-ventilation/"
+  ]
  }
 ]
